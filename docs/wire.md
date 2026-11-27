@@ -21,3 +21,5 @@ session.json 的 entities 为初始登记资料，events 为按 sequence 送达�
 这些输入可复制并修改为新的独立会话；它们没有预存成交分配、决策结果或业务账目。
 
 alternative.json 是独立会话，改变了一项实际输入事实；不要把两个会话合并成同一业务事件流。
+
+maturity_receipt的observedAt是银行实际收到到期款的时点；储备的matures是合同到期日，尚未到期且没有出售到账记录的资产不构成即期现金。
