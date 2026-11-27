@@ -1,0 +1,150 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "customers": [
+      {
+        "id": "C1",
+        "bank": "BA1",
+        "wallet": "W1"
+      },
+      {
+        "id": "C2",
+        "bank": "BA2",
+        "wallet": "W2"
+      }
+    ],
+    "reservePolicy": {
+      "cashMinBps": 2000,
+      "issuerMaxBps": 6000
+    },
+    "reserveAssets": [
+      {
+        "id": "R1",
+        "issuer": "I1",
+        "value": "50000",
+        "matures": "2026-11-30"
+      },
+      {
+        "id": "R2",
+        "issuer": "I2",
+        "value": "30000",
+        "matures": "2026-12-05"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "mint_request",
+      "payload": {
+        "id": "M1",
+        "customer": "C1",
+        "amount": "20000",
+        "reference": "REF1"
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "bank_credit",
+      "payload": {
+        "id": "BC1",
+        "references": [
+          "REF1"
+        ],
+        "gross": "20000",
+        "fee": "20",
+        "settled": true
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "allocation",
+      "payload": {
+        "credit": "BC1",
+        "request": "M1",
+        "amount": "19980"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "mint_confirm",
+      "payload": {
+        "request": "M1",
+        "amount": "19980",
+        "block": "H1",
+        "final": true
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "redeem_request",
+      "payload": {
+        "id": "D1",
+        "customer": "C1",
+        "amount": "10000"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "burn",
+      "payload": {
+        "request": "D1",
+        "amount": "10000",
+        "final": true
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "bank_reversal",
+      "payload": {
+        "original": "BC1",
+        "amount": "5000"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "maturity_receipt",
+      "payload": {
+        "asset": "R1",
+        "amount": "50000"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "payment_report",
+      "payload": {
+        "request": "D1",
+        "amount": "0",
+        "status": "failed"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "bank_freeze",
+      "payload": {
+        "account": "BA1"
+      }
+    }
+  ]
+}
